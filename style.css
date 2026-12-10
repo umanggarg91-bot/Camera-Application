@@ -1,0 +1,264 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #090909;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+.header {
+    height: 75px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #242424;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #00c8ff;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    transition: 0.2s;
+}
+
+.gallery-toggle,
+.secondary-btn {
+    background: #202020;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 45px 20px;
+}
+
+.camera-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.camera-heading h1,
+.gallery-heading h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.camera-heading p,
+.gallery-heading p {
+    color: #929292;
+}
+
+.camera-box {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    height: 450px;
+    margin: auto;
+    background: #171717;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #303030;
+}
+
+#video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.camera-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #171717;
+    color: #aaa;
+}
+
+.camera-overlay.hidden {
+    display: none;
+}
+
+.camera-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    margin-top: 30px;
+}
+
+.capture-btn {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: white;
+    border: 7px solid #555;
+    outline: 2px solid white;
+}
+
+.capture-btn:active {
+    transform: scale(0.9);
+}
+
+.secondary-btn {
+    font-size: 22px;
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.camera-status {
+    text-align: center;
+    color: #888;
+    margin-top: 22px;
+    font-size: 13px;
+}
+
+.gallery-section {
+    display: none;
+}
+
+.gallery-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 35px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.photo-card {
+    background: #171717;
+    border: 1px solid #303030;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.photo-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.photo-info {
+    padding: 15px;
+}
+
+.photo-info p {
+    color: #aaa;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.photo-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.photo-actions button {
+    flex: 1;
+    padding: 10px;
+    border-radius: 7px;
+    color: white;
+    background: #292929;
+}
+
+.photo-actions .download-btn {
+    background: #007fa5;
+}
+
+.photo-actions .delete-btn {
+    background: #a52b2b;
+}
+
+.empty-gallery {
+    text-align: center;
+    padding: 70px 20px;
+    color: #aaa;
+}
+
+.empty-icon {
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+.empty-gallery h2 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+.primary-btn {
+    background: #00b9eb;
+    color: #000;
+    padding: 13px 25px;
+    border-radius: 8px;
+    margin-top: 25px;
+    font-weight: bold;
+}
+
+footer {
+    border-top: 1px solid #242424;
+    padding: 25px;
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+    line-height: 2;
+}
+
+@media (max-width: 600px) {
+    .header {
+        padding: 0 5%;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .container {
+        padding: 30px 15px;
+    }
+
+    .camera-heading h1,
+    .gallery-heading h1 {
+        font-size: 25px;
+    }
+
+    .camera-box {
+        height: 380px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+}

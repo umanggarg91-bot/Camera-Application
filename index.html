@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Camera App</title>
+ 
+    <style>
+
+        body {
+
+            font-family: Arial;
+
+            text-align: center;
+
+            background: #f2f2f2;
+
+            padding: 30px;
+
+        }
+ 
+        video, canvas, img {
+
+            width: 300px;
+
+            max-width: 100%;
+
+            border-radius: 10px;
+
+            margin: 10px;
+
+        }
+ 
+        button {
+
+            padding: 12px 20px;
+
+            margin: 10px;
+
+            background: blue;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+
+        }
+</style>
+</head>
+ 
+<body>
+ 
+    <h2>My Camera App</h2>
+ 
+    <video id="video" autoplay playsinline></video>
+ 
+    <br>
+ 
+    <button onclick="startCamera()">Open Camera</button>
+ 
+    <button onclick="capturePhoto()">Capture Photo</button>
+ 
+    <h3>Captured Photo</h3>
+ 
+    <canvas id="canvas"></canvas>
+ 
+    <script>
+ 
+        const video = document.getElementById("video");
+
+        const canvas = document.getElementById("canvas");
+ 
+        async function startCamera() {
+ 
+            try {
+
+                const stream = await navigator.mediaDevices.getUserMedia({
+
+                    video: { facingMode: "environment" },
+
+                    audio: false
+
+                });
+ 
+                video.srcObject = stream;
+ 
+            } catch (error) {
+
+                alert("Camera permission required!");
+
+                console.log(error);
+
+            }
+
+        }
+ 
+        function capturePhoto() {
+ 
+            const context = canvas.getContext("2d");
+ 
+            canvas.width = video.videoWidth;
+
+            canvas.height = video.videoHeight;
+ 
+            context.drawImage(
+
+                video,
+
+                0,
+
+                0,
+
+                canvas.width,
+
+                canvas.height
+
+            );
+ 
+        }
+ 
+    </script>
+ 
+</body>
+</html>
+
+ 
